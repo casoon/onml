@@ -220,9 +220,51 @@ impl Resolver {
         self.active.remove(&path);
         Ok(work)
     }
+    // Check resources only during explicit project resolution. Rebase for bundle.
+    fn figures(&self, blocks: &mut [crate::Block], base: &Path) -> Result<(), Problem> {
+        for block in blocks {
+            match block {
+                crate::Block::Scene(s) => self.figures(&mut s.blocks, base)?,
+                crate::Block::Figure(f) => {
+                    let err = |code| {
+                        self.fail(vec![Diagnostic {
+                            element: Some("figure"),
+                            element_id: Some(f.id.clone()),
+                            attribute: Some("href"),
+                            ..Diagnostic::new(code, f.pos)
+                        }])
+                    };
+                    let file = base.join(&f.href);
+                    let target = file
+                        .canonicalize()
+                        .map_err(|_| err(Code::FileUnavailable))?;
+                    if !target.starts_with(&self.root) {
+                        return Err(err(Code::InvalidPath));
+                    }
+                    if !target.is_file() {
+                        return Err(err(Code::FileUnavailable));
+                    }
+                    f.href = file
+                        .strip_prefix(&self.root)
+                        .unwrap()
+                        .to_str()
+                        .ok_or_else(|| err(Code::InvalidPath))?
+                        .replace(std::path::MAIN_SEPARATOR, "/");
+                }
+                _ => {}
+            }
+        }
+        Ok(())
+    }
     fn expand(&mut self, work: &mut Work, base: &Path, depth: usize) -> Result<(), Problem> {
-        let Work::List(list) = work else {
-            return Ok(());
+        let list = match work {
+            Work::Book(book) => {
+                for chapter in &mut book.chapters {
+                    self.figures(&mut chapter.blocks, base)?;
+                }
+                return Ok(());
+            }
+            Work::List(list) => list,
         };
         self.count += list.entries.len();
         if depth >= MAX_LIST_DEPTH || self.count > MAX_ENTRIES {

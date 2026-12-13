@@ -180,6 +180,7 @@ fn assign_ids(blocks: &mut [Block], n: &mut usize) {
             Block::Heading(h) => h.id = next(n, "h"),
             Block::Say(s) => s.id = next(n, "s"),
             Block::Skip(s) => s.id = next(n, "t"),
+            Block::Figure(f) => f.id = next(n, "img"),
             Block::Direction(d) => d.id = next(n, "d"),
             Block::Scene(s) => {
                 s.id = next(n, "sc");

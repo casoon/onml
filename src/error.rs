@@ -41,7 +41,7 @@ error_codes! {
     UnsupportedVersion => "unsupported_version", "unsupported ONML version";
     WrongNamespace => "wrong_namespace", "the namespace must be urn:opennarration:onml:1";
     ItemTarget => "item_target", "an item requires exactly one href, book or list";
-    InvalidPath => "invalid_path", "expected a relative local ONML path";
+    InvalidPath => "invalid_path", "expected a relative local path with a supported file extension";
     UnknownNext => "unknown_next", "next must name a sibling item";
     MultiplePrevious => "multiple_previous", "an item cannot have two predecessors";
     Disconnected => "disconnected_list", "the list must form one connected chain";

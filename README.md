@@ -79,6 +79,12 @@ onml order "$sample/collection.onml"
 onml bundle "$sample/collection.onml" > "$out/complete.onml"
 ```
 
+## Illustrated chapters
+
+Place a [figure](docs/reference/format.md#chapter-illustrations) in a chapter or scene.
+The XHTML view preserves its layout, caption and alternative text. SSML skips the block.
+Use `onml validate --recursive` to check local image references before packaging.
+
 ## Implement ONML
 
 - [RELAX NG](site/public/schema/1.0/onml.rng) and [XSD](site/public/schema/1.0/onml.xsd) describe the XML grammar.
@@ -87,7 +93,7 @@ onml bundle "$sample/collection.onml" > "$out/complete.onml"
 - [Rust](src/lib.rs) supplies the parser, typed document, validator, writer and output views. The [fixtures](tests/fixtures) include valid, malformed and legacy inputs.
 
 ONML has no dependency on Nifelheim. The original Core still uses its bundled implementation.
-Until it adopts this draft, use separate books and omit `emotion` and `blend` when targeting that version.
+Until it adopts this draft, use separate books and omit `figure`, `emotion` and `blend` when targeting that version.
 
 ## Develop and verify
 

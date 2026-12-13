@@ -8,6 +8,8 @@ Beschreibe der KI die Szene. Die KI liefert strukturierte Daten. Die lokale CLI
 maskiert Sonderzeichen, erzeugt XML und prüft das Ergebnis. Dafür genügt die
 Standardeingabe der CLI. Ein MCP-Server ist optional.
 
+Nutze figure nur für vorhandene Bilder mit relativem href und beschreibendem alt-Text.
+
 ## Beispielauftrag
 
 > Schreibe einen zwölfsekündigen deutschen Videokommentar über einen Hafen bei Ebbe.

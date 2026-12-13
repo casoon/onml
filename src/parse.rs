@@ -992,6 +992,32 @@ impl<'a> Parser<'a> {
                     pos: e.pos,
                 }))
             }
+            "figure" => {
+                let mut a = Attrs::new(e, "figure");
+                let id = self.id(&mut a);
+                let href = self.req(&mut a, "href");
+                let alt = self.req(&mut a, "alt");
+                let caption = a.take("caption");
+                let align = a.take("align");
+                let width = a
+                    .take("width")
+                    .map(|v| {
+                        v.parse::<u8>()
+                            .map_err(|_| a.diag(ErrorCode::InvalidValue, Some("width")))
+                    })
+                    .transpose()?;
+                self.finish(a);
+                self.expect_empty(empty, depth)?;
+                Ok(Block::Figure(Figure {
+                    id,
+                    href,
+                    alt,
+                    caption,
+                    align,
+                    width,
+                    pos: e.pos,
+                }))
+            }
             "direction" => {
                 let mut a = Attrs::new(e, "direction");
                 let id = self.id(&mut a);

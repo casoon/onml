@@ -234,6 +234,12 @@ fn blocks<'a>(
                 "skipped source text",
                 &s.id,
             ),
+            Block::Figure(f) => lost.add(
+                "figure_omitted",
+                LossKind::NotSpoken,
+                "illustrations and captions",
+                &f.id,
+            ),
             Block::Direction(d) => lost.add(
                 "direction_omitted",
                 LossKind::NotSpoken,

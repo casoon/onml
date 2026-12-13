@@ -207,6 +207,20 @@ impl Writer {
                     escape_text(&s.text, &mut self.out);
                     self.out.push_str("</skip>\n");
                 }
+                Block::Figure(f) => {
+                    let mut attrs = vec![
+                        ("id", f.id.clone()),
+                        ("href", f.href.clone()),
+                        ("alt", f.alt.clone()),
+                    ];
+                    push_opt(&mut attrs, "caption", &f.caption);
+                    push_opt(&mut attrs, "align", &f.align);
+                    if let Some(width) = f.width {
+                        attrs.push(("width", width.to_string()));
+                    }
+                    self.open(level, "figure", &attrs, true);
+                    self.out.push('\n');
+                }
                 Block::Direction(d) => {
                     let mut attrs = vec![("id", d.id.clone())];
                     push_opt(&mut attrs, "src", &d.src);

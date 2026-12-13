@@ -4,6 +4,7 @@
 
 ### Added
 
+- **Illustrations:** ONML 1.0 draft supports local images in chapters and scenes, alternative text, captions, alignment and relative width in XHTML.
 - **Lists:** Order linked and embedded ONML works with `next`, validate references and bundle the result into one file.
 - **Documentation:** German and English guides and use cases show how one manuscript supplies EPUB chapters and speech.
 - **Design:** The ONML wordmark pairs a turquoise and green waveform with green XML angle brackets. The sample links directly to the SVG icon.

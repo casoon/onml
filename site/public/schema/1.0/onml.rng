@@ -169,6 +169,7 @@
           <ref name="say" />
           <ref name="skip" />
           <ref name="direction" />
+          <ref name="figure" />
           <ref name="pause" />
         </choice>
       </zeroOrMore>
@@ -201,6 +202,7 @@
           <ref name="say" />
           <ref name="skip" />
           <ref name="direction" />
+          <ref name="figure" />
           <ref name="pause" />
         </choice>
       </zeroOrMore>
@@ -558,6 +560,51 @@
       <data type="string">
         <param name="pattern">.*\S.*</param>
       </data>
+    </element>
+  </define>
+  <define name="figure">
+    <element name="figure">
+      <attribute name="id" ns="">
+        <data type="string">
+          <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+          <param name="maxLength">64</param>
+        </data>
+      </attribute>
+      <attribute name="href" ns="">
+        <data type="string">
+          <param name="pattern">([a-zA-Z0-9äöüÄÖÜß_-][a-zA-Z0-9äöüÄÖÜß_ .-]*/)*[a-zA-Z0-9äöüÄÖÜß_-][a-zA-Z0-9äöüÄÖÜß_ .-]*[.](png|jpg|jpeg|webp|svg)</param>
+        </data>
+      </attribute>
+      <attribute name="alt" ns="">
+        <data type="string">
+          <param name="pattern">.*\S.*</param>
+        </data>
+      </attribute>
+      <optional>
+        <attribute name="caption" ns="">
+          <data type="string">
+            <param name="pattern">.*\S.*</param>
+          </data>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="align" ns="">
+          <choice>
+            <value type="string">left</value>
+            <value type="string">center</value>
+            <value type="string">right</value>
+          </choice>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="width" ns="">
+          <data type="integer">
+            <param name="minInclusive">1</param>
+            <param name="maxInclusive">100</param>
+          </data>
+        </attribute>
+      </optional>
+      <empty />
     </element>
   </define>
   <define name="direction">

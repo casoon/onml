@@ -13,6 +13,21 @@ use crate::{
     schema::{self, PAUSE_MS_MAX, ParamRange, is_standard_style},
 };
 
+fn image_path(path: &str) -> bool {
+    let Some((stem, ext)) = path.rsplit_once('.') else {
+        return false;
+    };
+    matches!(ext, "png" | "jpg" | "jpeg" | "webp" | "svg")
+        && stem.split('/').all(|part| {
+            !part.is_empty()
+                && !part.starts_with('.')
+                && !part.starts_with(' ')
+                && part
+                    .chars()
+                    .all(|c| c.is_ascii_alphanumeric() || "-_. äöüÄÖÜß".contains(c))
+        })
+}
+
 /// Validates the semantics of `doc`. Empty result means valid.
 pub fn validate(doc: &Document) -> Vec<Diagnostic> {
     let mut v = Validator {
@@ -255,6 +270,32 @@ impl<'a> Validator<'a> {
                     }
                     if s.text.is_empty() {
                         self.report(at, ErrorCode::EmptyContent, None);
+                    }
+                }
+                Block::Figure(f) => {
+                    self.register_id(&f.id, f.pos, "figure");
+                    let at = At {
+                        pos: f.pos,
+                        element: "figure",
+                        id: &f.id,
+                    };
+                    if !image_path(&f.href) {
+                        self.report(at, ErrorCode::InvalidPath, Some("href"));
+                    }
+                    if f.alt.trim().is_empty() {
+                        self.report(at, ErrorCode::EmptyContent, Some("alt"));
+                    }
+                    if f.caption.as_ref().is_some_and(|s| s.trim().is_empty()) {
+                        self.report(at, ErrorCode::EmptyContent, Some("caption"));
+                    }
+                    if f.align
+                        .as_deref()
+                        .is_some_and(|s| !matches!(s, "left" | "center" | "right"))
+                    {
+                        self.report(at, ErrorCode::InvalidValue, Some("align"));
+                    }
+                    if f.width.is_some_and(|w| !(1..=100).contains(&w)) {
+                        self.report(at, ErrorCode::OutOfRange, Some("width"));
                     }
                 }
                 Block::Direction(d) => {

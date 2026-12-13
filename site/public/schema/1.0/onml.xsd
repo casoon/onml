@@ -6,6 +6,17 @@
       <xs:maxLength value="64" />
     </xs:restriction>
   </xs:simpleType>
+  <xs:simpleType name="image">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="([a-zA-Z0-9äöüÄÖÜß_-][a-zA-Z0-9äöüÄÖÜß_ .-]*/)*[a-zA-Z0-9äöüÄÖÜß_-][a-zA-Z0-9äöüÄÖÜß_ .-]*[.](png|jpg|jpeg|webp|svg)" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="percent">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="1" />
+      <xs:maxInclusive value="100" />
+    </xs:restriction>
+  </xs:simpleType>
   <xs:simpleType name="path">
     <xs:restriction base="xs:string">
       <xs:pattern value="[^/:?#%\\]+(/[^/:?#%\\]+)*[.]onml" />
@@ -26,6 +37,13 @@
       <xs:minInclusive value="0" />
       <xs:maxInclusive value="30000" />
       <xs:pattern value="-?[0-9]{1,15}" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="align">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="left" />
+      <xs:enumeration value="center" />
+      <xs:enumeration value="right" />
     </xs:restriction>
   </xs:simpleType>
   <xs:simpleType name="speak">
@@ -175,6 +193,7 @@
       <xs:element name="say" type="o:say" />
       <xs:element name="skip" type="o:skip" />
       <xs:element name="direction" type="o:direction" />
+      <xs:element name="figure" type="o:figure" />
       <xs:element name="pause" type="o:pause" />
     </xs:choice>
     <xs:attribute name="id" type="o:identifier" use="required" />
@@ -187,6 +206,7 @@
       <xs:element name="say" type="o:say" />
       <xs:element name="skip" type="o:skip" />
       <xs:element name="direction" type="o:direction" />
+      <xs:element name="figure" type="o:figure" />
       <xs:element name="pause" type="o:pause" />
     </xs:choice>
     <xs:attribute name="id" type="o:identifier" use="required" />
@@ -243,6 +263,14 @@
         <xs:attribute name="src" type="o:identifier" />
       </xs:extension>
     </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="figure">
+    <xs:attribute name="id" type="o:identifier" use="required" />
+    <xs:attribute name="href" type="o:image" use="required" />
+    <xs:attribute name="alt" type="o:nonempty" use="required" />
+    <xs:attribute name="caption" type="o:nonempty" />
+    <xs:attribute name="align" type="o:align" />
+    <xs:attribute name="width" type="o:percent" />
   </xs:complexType>
   <xs:complexType name="direction">
     <xs:simpleContent>

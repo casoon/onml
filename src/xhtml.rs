@@ -95,6 +95,27 @@ fn blocks(
                 inline(&s.content, out);
                 out.push_str("</p>\n");
             }
+            Block::Figure(f) => {
+                let margin = match f.align.as_deref() {
+                    Some("left") => "1em auto 1em 0",
+                    Some("right") => "1em 0 1em auto",
+                    _ => "1em auto",
+                };
+                out.push_str(r#"<figure id=""#);
+                escape_attr(&f.id, out);
+                out.push_str(&format!(
+                    r#"" style="width:{}%;margin:{margin};break-inside:avoid"><img src=""#,
+                    f.width.unwrap_or(100)
+                ));
+                escape_attr(&f.href.replace(' ', "%20"), out);
+                out.push_str(r#"" alt=""#);
+                escape_attr(&f.alt, out);
+                out.push_str(r#"" style="display:block;width:100%;height:auto"/>"#);
+                if let Some(text) = &f.caption {
+                    heading("figcaption", text, out);
+                }
+                out.push_str("</figure>\n");
+            }
             Block::Direction(d) => {
                 open("p", &d.id, None, out);
                 out.push_str("<i>");

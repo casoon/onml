@@ -87,6 +87,7 @@ pub enum Block {
     Scene(Scene),
     Say(Say),
     Skip(Skip),
+    Figure(Figure),
     Direction(Direction),
     Pause(Pause),
 }
@@ -145,6 +146,18 @@ pub struct Skip {
     pub reason: String,
     pub src: Option<String>,
     pub text: String,
+    pub pos: Pos,
+}
+
+/// Reading-only artwork relative to the containing file. Width is a percentage.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Figure {
+    pub id: String,
+    pub href: String,
+    pub alt: String,
+    pub caption: Option<String>,
+    pub align: Option<String>,
+    pub width: Option<u8>,
     pub pos: Pos,
 }
 

@@ -1,5 +1,6 @@
 {
   "format": "onml",
+  "image_path": "^([a-zA-Z0-9äöüÄÖÜß_-][a-zA-Z0-9äöüÄÖÜß_ .-]*/)*[a-zA-Z0-9äöüÄÖÜß_-][a-zA-Z0-9äöüÄÖÜß_ .-]*[.](png|jpg|jpeg|webp|svg)$",
   "roots": [
     "book",
     "list"
@@ -422,6 +423,7 @@
         "say",
         "skip",
         "direction",
+        "figure",
         "pause"
       ],
       "attributes": [
@@ -451,6 +453,7 @@
         "say",
         "skip",
         "direction",
+        "figure",
         "pause"
       ],
       "attributes": [
@@ -639,6 +642,44 @@
           "name": "src",
           "required": false,
           "kind": "token"
+        }
+      ]
+    },
+    {
+      "name": "figure",
+      "content": "empty",
+      "spoken": false,
+      "children": [],
+      "attributes": [
+        {
+          "name": "id",
+          "required": true,
+          "kind": "id"
+        },
+        {
+          "name": "href",
+          "required": true,
+          "kind": "image"
+        },
+        {
+          "name": "alt",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "name": "caption",
+          "required": false,
+          "kind": "text"
+        },
+        {
+          "name": "align",
+          "required": false,
+          "kind": "enum:align"
+        },
+        {
+          "name": "width",
+          "required": false,
+          "kind": "integer:percent"
         }
       ]
     },
@@ -851,7 +892,7 @@
     },
     {
       "code": "invalid_path",
-      "message": "expected a relative local ONML path"
+      "message": "expected a relative local path with a supported file extension"
     },
     {
       "code": "unknown_next",

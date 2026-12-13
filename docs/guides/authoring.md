@@ -7,6 +7,8 @@ order: 1
 An assistant handles the creative task. The local writer handles escaping, XML syntax and validation.
 A service can run the same commands with standard input. No MCP server is required.
 
+Use a figure block only for a supplied image. Require a relative href and descriptive alt text.
+
 ## Try a brief
 
 > Write a 12-second German voice-over showing a harbour at low tide. Start on a wide shot,

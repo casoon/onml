@@ -44,6 +44,8 @@ def xsd(data):
     restrict(
         "identifier", pattern=data["id_pattern"][1:-1], maxLength=data["max_id_length"]
     )
+    restrict("image", pattern=data["image_path"][1:-1])
+    restrict("percent", "integer", minInclusive=1, maxInclusive=100)
     restrict("path", pattern=PATH_PATTERN)
     restrict("language", pattern=LANG)
     restrict("nonempty", pattern=NONEMPTY)
@@ -55,6 +57,7 @@ def xsd(data):
         pattern=INTEGER,
     )
     for name, values in [
+        ("align", ["left", "center", "right"]),
         ("speak", ["true", "false"]),
         ("level", data["em_levels"]),
         ("alphabet", data["alphabets"]),
@@ -67,6 +70,9 @@ def xsd(data):
     types = {
         "enum:emotion": "o:emotion",
         "enum:alphabet": "o:alphabet",
+        "image": "o:image",
+        "integer:percent": "o:percent",
+        "enum:align": "o:align",
         "path": "o:path",
         "bool": "o:speak",
         "enum:em_level": "o:level",
@@ -118,7 +124,7 @@ def xsd(data):
                 continue
             attr = a["name"]
             typ = types[a["kind"]]
-            if attr in ("name", "as", "ph", "reason") or (
+            if attr in ("name", "as", "ph", "reason", "alt", "caption") or (
                 name in ("list", "chapter") and attr == "title"
             ):
                 typ = "o:nonempty"
@@ -197,6 +203,14 @@ def rng(data):
                     pattern=data["id_pattern"][1:-1],
                     maxLength=data["max_id_length"],
                 )
+            elif kind == "image":
+                datatype(field, "string", pattern=data["image_path"][1:-1])
+            elif kind == "integer:percent":
+                datatype(field, "integer", minInclusive=1, maxInclusive=100)
+            elif kind == "enum:align":
+                choice = node(field, "choice")
+                for value in ("left", "center", "right"):
+                    node(choice, "value", type="string").text = value
             elif kind == "lang":
                 datatype(field, "string", pattern=LANG)
             elif kind in ("bool", "enum:em_level", "enum:alphabet", "enum:emotion"):
@@ -223,7 +237,7 @@ def rng(data):
                     pattern=INTEGER if integer else DECIMAL,
                 )
             elif kind == "text":
-                if attr in ("name", "as", "ph", "reason") or (
+                if attr in ("name", "as", "ph", "reason", "alt", "caption") or (
                     name in ("list", "chapter") and attr == "title"
                 ):
                     datatype(field, "string", pattern=NONEMPTY)

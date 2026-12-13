@@ -158,8 +158,17 @@ const PITCH_A: AttrSpec = a("pitch", false, "number:pitch");
 const GAIN_A: AttrSpec = a("gain", false, "number:gain");
 const SRC_A: AttrSpec = a("src", false, "token");
 
-const BLOCKS: &[&str] = &["heading", "scene", "say", "skip", "direction", "pause"];
-const SCENE_BLOCKS: &[&str] = &["heading", "say", "skip", "direction", "pause"];
+pub(crate) const IMAGE_PATH: &str = r"^([a-zA-Z0-9äöüÄÖÜß_-][a-zA-Z0-9äöüÄÖÜß_ .-]*/)*[a-zA-Z0-9äöüÄÖÜß_-][a-zA-Z0-9äöüÄÖÜß_ .-]*[.](png|jpg|jpeg|webp|svg)$";
+const BLOCKS: &[&str] = &[
+    "heading",
+    "scene",
+    "say",
+    "skip",
+    "direction",
+    "figure",
+    "pause",
+];
+const SCENE_BLOCKS: &[&str] = &["heading", "say", "skip", "direction", "figure", "pause"];
 const INLINE: &[&str] = &["em", "span", "pronounce", "verse", "pause"];
 
 const fn el(
@@ -178,7 +187,7 @@ const fn el(
     }
 }
 
-static ELEMENTS: [ElementSpec; 17] = [
+static ELEMENTS: [ElementSpec; 18] = [
     el(
         "book",
         "elements",
@@ -293,6 +302,20 @@ static ELEMENTS: [ElementSpec; 17] = [
         false,
     ),
     el(
+        "figure",
+        "empty",
+        &[],
+        &[
+            a("id", true, "id"),
+            a("href", true, "image"),
+            a("alt", true, "text"),
+            a("caption", false, "text"),
+            a("align", false, "enum:align"),
+            a("width", false, "integer:percent"),
+        ],
+        false,
+    ),
+    el(
         "direction",
         "text",
         &[],
@@ -308,7 +331,7 @@ static ELEMENTS: [ElementSpec; 17] = [
     ),
 ];
 
-/// Block-level and inline elements beyond the 17 above are listed in [`elements`].
+/// Block-level and inline elements beyond the 18 above are listed in [`elements`].
 static INLINE_ELEMENTS: [ElementSpec; 4] = [
     el(
         "em",
@@ -429,6 +452,7 @@ pub fn schema_json() -> Json {
     });
     Json::obj([
         ("format", Json::str("onml")),
+        ("image_path", Json::str(IMAGE_PATH)),
         ("roots", Json::arr(["book", "list"].map(Json::str))),
         (
             "list",

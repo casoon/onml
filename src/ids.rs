@@ -63,6 +63,9 @@ pub fn all_ids(doc: &Document) -> BTreeSet<String> {
                 Block::Skip(s) => {
                     out.insert(s.id.clone());
                 }
+                Block::Figure(f) => {
+                    out.insert(f.id.clone());
+                }
                 Block::Direction(d) => {
                     out.insert(d.id.clone());
                 }

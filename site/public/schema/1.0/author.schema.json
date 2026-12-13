@@ -169,6 +169,60 @@
         {
           "additionalProperties": false,
           "properties": {
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right",
+                null
+              ],
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "alt": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "caption": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "href": {
+              "pattern": "^([a-zA-Z0-9äöüÄÖÜß_-][a-zA-Z0-9äöüÄÖÜß_ .-]*/)*[a-zA-Z0-9äöüÄÖÜß_-][a-zA-Z0-9äöüÄÖÜß_ .-]*[.](png|jpg|jpeg|webp|svg)$",
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "figure",
+              "type": "string"
+            },
+            "width": {
+              "format": "uint8",
+              "maximum": 100,
+              "minimum": 1,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "href",
+            "alt"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
             "id": {
               "type": "string"
             },

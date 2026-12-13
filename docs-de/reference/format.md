@@ -42,6 +42,7 @@ bleiben. `src` kann den ursprünglichen Textblock kennzeichnen.
 | --- | --- | --- |
 | say | Rollenname und Text, bei Erzählung nur Text | Text mit der zugewiesenen Stimme |
 | heading | Überschrift | Gesprochen, außer bei `speak="false"` |
+| figure | Bild mit Alternativtext und optionaler Bildunterschrift | Stumm, im Verlustbericht aufgeführt |
 | direction | Kursive Regieanweisung | Stumm, Freitext wird nicht automatisch gedeutet |
 | skip | Ausgangstext zur Prüfung | Stumm, Typ und Grund erforderlich |
 | pause | Kein sichtbarer Text | 0 bis 30000 Millisekunden Stille |
@@ -61,6 +62,34 @@ Kapitel- und Segment-IDs. Prüfe vor Veröffentlichung insbesondere `skip`. Ein 
 Werkzeug ergänzt Navigation und Metadaten und packt das EPUB. Die
 [SSML-Fassung](../../../../schema/1.0/dialog.ssml) verliert Rollen und Emotionen.
 Für die Besetzung bleibt ONML maßgeblich. `onml ssml --json` (und `to_ssml` in Rust) meldet die Verluste.
+
+## Bilder im Kapitel
+
+Ein `figure` steht als eigener Block im Kapitel oder in einer Szene, auch zwischen
+zwei Absätzen. Die Position im XML bestimmt die Lesereihenfolge.
+
+```xml
+<say id="s1" role="narrator">Die Tür stand offen.</say>
+<figure id="f1" href="bilder/kai.png"
+        alt="Vom Steg führt eine nasse Fußspur zur offenen Tür."
+        caption="Am Kai" align="right" width="60"/>
+<say id="s2" role="narrator">Drinnen brannte Licht.</say>
+```
+
+- `id`, `href` und ein aussagekräftiger, nicht leerer Alternativtext in `alt` sind Pflicht.
+  `caption` ergänzt eine sichtbare Bildunterschrift. Erzählrelevante Informationen
+  gehören auch in den gesprochenen Text.
+- `width` gibt die Breite als ganze Prozentzahl von 1 bis 100 an. Standard ist 100.
+  `align` setzt den Bildblock links, mittig oder rechts mit `left`, `center` (Standard)
+  oder `right`. Das Seitenverhältnis bleibt erhalten. Der Text fließt darunter weiter.
+- Der Pfad beginnt im Ordner der ONML-Datei. Nutze Unterordner mit `/` und die
+  Endungen `.png`, `.jpg`, `.jpeg`, `.webp` oder `.svg`. Zulässig sind ASCII-Buchstaben,
+  Ziffern, deutsche Umlaute, ß, Bindestrich, Unterstrich sowie Punkte und Leerzeichen
+  im Namen. Kein Pfadteil beginnt mit Punkt oder Leerzeichen. URLs sind ausgeschlossen.
+- `validate --recursive` prüft Existenz und Projektgrenze, keine Bildinhalte.
+  `bundle` passt die Pfade an den Einstiegsordner an. Die Dateien bleiben extern.
+  Lege das XHTML neben die Quelle oder passe die Verweise an. Beim EPUB-Bau
+  muss jede Bilddatei auch ins Paket und dessen Manifest.
 
 ## Sprechweise
 

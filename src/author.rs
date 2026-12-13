@@ -49,6 +49,16 @@ pub enum Cue {
         #[schemars(range(min = -12.0, max = 6.0))]
         gain: Option<f64>,
     },
+    Figure {
+        id: String,
+        href: String,
+        #[schemars(length(min = 1))]
+        alt: String,
+        caption: Option<String>,
+        align: Option<String>,
+        #[schemars(range(min = 1, max = 100))]
+        width: Option<u8>,
+    },
     Direction {
         id: String,
         text: String,
@@ -96,6 +106,22 @@ impl From<Cue> for Block {
                 },
                 content: vec![Inline::Text(text)],
                 src: None,
+                pos,
+            }),
+            Cue::Figure {
+                id,
+                href,
+                alt,
+                caption,
+                align,
+                width,
+            } => Block::Figure(Figure {
+                id,
+                href,
+                alt,
+                caption,
+                align,
+                width,
                 pos,
             }),
             Cue::Direction { id, text } => Block::Direction(Direction {
@@ -181,6 +207,12 @@ fn with_vocabulary(mut schema: serde_json::Value) -> serde_json::Value {
     let variants = schema["$defs"]["Cue"]["oneOf"]
         .as_array_mut()
         .expect("tagged cues");
+    let figure = variants
+        .iter_mut()
+        .find(|v| v["properties"]["kind"]["const"] == "figure")
+        .expect("figure cue");
+    figure["properties"]["align"]["enum"] = serde_json::json!(["left", "center", "right", null]);
+    figure["properties"]["href"]["pattern"] = serde_json::json!(crate::schema::IMAGE_PATH);
     let say = variants
         .iter_mut()
         .find(|v| v["properties"]["kind"]["const"] == "say")
