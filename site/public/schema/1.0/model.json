@@ -1,0 +1,5 @@
+{
+  "model": "example-basic-v1",
+  "emotions": ["fear", "calm", "affection"],
+  "blends": []
+}

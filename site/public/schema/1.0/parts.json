@@ -1,0 +1,19 @@
+{
+  "title": "Am Hafen",
+  "items": [
+    {"kind":"file","id":"start","href":"audiobook.onml"},
+    {"kind":"list","id":"middle","list":{
+      "title":"Am Kai",
+      "items":[
+        {"kind":"file","id":"conversation","href":"dialog.onml"}
+      ]
+    }},
+    {"kind":"book","id":"end","book":{
+      "title":"Heimweg","lang":"de",
+      "roles":[{"id":"narrator","name":"Erzählerin"}],
+      "chapters":[{"id":"c1","title":"Heimweg","blocks":[
+        {"kind":"say","id":"s1","role":"narrator","text":"Als sie gingen, kam das Wasser zurück."}
+      ]}]
+    }}
+  ]
+}

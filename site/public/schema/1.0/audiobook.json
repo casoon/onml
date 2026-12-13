@@ -1,0 +1,8 @@
+{
+  "title":"Der Brief","lang":"de",
+  "roles":[{"id":"narrator","name":"Erzählerin"}],
+  "chapters":[{"id":"c1","title":"September","blocks":[
+    {"kind":"say","id":"s1","role":"narrator","style":"narrative","text":"Jeden Morgen ging sie zum Briefkasten. Auch sonntags."},
+    {"kind":"say","id":"s2","role":"narrator","emotion":"joy.relief","blend":"sadness.longing","text":"Heute lag ein Umschlag darin. Sie kannte die Handschrift."}
+  ]}]
+}

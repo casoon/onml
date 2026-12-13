@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns="urn:opennarration:onml:1" version="1.0" title="Am Kai">
+  <item id="conversation" href="../dialog.onml"/>
+  <item id="arrival" next="conversation">
+    <book version="1.0" lang="de">
+      <meta><title>Die Ankunft</title></meta>
+      <roles><role id="narrator" name="Erzählerin"/></roles>
+      <body><chapter id="c1" title="Ankunft">
+        <say id="s1" role="narrator">Mira steckte den Brief ein und lief zum Hafen.</say>
+      </chapter></body>
+    </book>
+  </item>
+</list>

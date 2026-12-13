@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns="urn:opennarration:onml:1" version="1.0" title="Am Hafen">
+  <item id="start" next="middle">
+    <book xmlns="urn:opennarration:onml:1" version="1.0" lang="de">
+      <meta>
+        <title>Der Brief</title>
+      </meta>
+      <roles>
+        <role id="narrator" name="Erzählerin"/>
+      </roles>
+      <body>
+        <chapter id="c1" title="September">
+          <say id="s1" role="narrator" style="narrative">Jeden Morgen ging sie zum Briefkasten. Auch sonntags.</say>
+          <say id="s2" role="narrator" emotion="joy.relief" blend="sadness.longing">Heute lag ein Umschlag darin. Sie kannte die Handschrift.</say>
+        </chapter>
+      </body>
+    </book>
+  </item>
+  <item id="middle" next="end">
+    <list xmlns="urn:opennarration:onml:1" version="1.0" title="Am Kai">
+      <item id="arrival" next="conversation">
+        <book xmlns="urn:opennarration:onml:1" version="1.0" lang="de">
+          <meta>
+            <title>Die Ankunft</title>
+          </meta>
+          <roles>
+            <role id="narrator" name="Erzählerin"/>
+          </roles>
+          <body>
+            <chapter id="c1" title="Ankunft">
+              <say id="s1" role="narrator">Mira steckte den Brief ein und lief zum Hafen.</say>
+            </chapter>
+          </body>
+        </book>
+      </item>
+      <item id="conversation">
+        <book xmlns="urn:opennarration:onml:1" version="1.0" lang="de">
+          <meta>
+            <title>Das letzte Boot</title>
+          </meta>
+          <roles>
+            <role id="narrator" name="Erzähler"/>
+            <role id="mira" name="Mira"/>
+            <role id="jan" name="Jan"/>
+          </roles>
+          <body>
+            <chapter id="c1" title="Rückkehr">
+              <heading id="h1" speak="false">Am Kai</heading>
+              <say id="s1" role="narrator">Nur ein Boot lag noch am Steg.</say>
+              <direction id="d1">Sie senkt die Stimme.</direction>
+              <say id="s2" role="mira" emotion="fear.worry.dread" blend="affection" intensity="0.35">Hörst du das?</say>
+              <pause ms="450"/>
+              <say id="s3" role="jan" emotion="calm">Das ist nur das Wasser.</say>
+            </chapter>
+          </body>
+        </book>
+      </item>
+    </list>
+  </item>
+  <item id="end">
+    <book xmlns="urn:opennarration:onml:1" version="1.0" lang="de">
+      <meta>
+        <title>Heimweg</title>
+      </meta>
+      <roles>
+        <role id="narrator" name="Erzählerin"/>
+      </roles>
+      <body>
+        <chapter id="c1" title="Heimweg">
+          <say id="s1" role="narrator">Als sie gingen, kam das Wasser zurück.</say>
+        </chapter>
+      </body>
+    </book>
+  </item>
+</list>

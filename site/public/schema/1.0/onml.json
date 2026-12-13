@@ -1,0 +1,977 @@
+{
+  "format": "onml",
+  "roots": [
+    "book",
+    "list"
+  ],
+  "list": {
+    "items": "one or more; sibling IDs form one linear chain via next",
+    "target": "exactly one relative .onml href, inline book or inline list",
+    "scope": "IDs local to each list or book; next only targets siblings",
+    "max_depth": 16,
+    "max_entries": 4096,
+    "max_bytes": 134217728
+  },
+  "emotions": {
+    "paths": [
+      "neutral",
+      "joy",
+      "joy.relief",
+      "joy.relief.gratitude",
+      "joy.delight",
+      "joy.delight.elation",
+      "sadness",
+      "sadness.longing",
+      "sadness.grief",
+      "sadness.grief.despair",
+      "fear",
+      "fear.worry",
+      "fear.worry.dread",
+      "fear.panic",
+      "anger",
+      "anger.irritation",
+      "anger.rage",
+      "surprise",
+      "surprise.wonder",
+      "surprise.shock",
+      "affection",
+      "affection.tenderness",
+      "affection.trust",
+      "disgust",
+      "disgust.contempt",
+      "disgust.revulsion",
+      "calm",
+      "calm.serenity",
+      "calm.confidence"
+    ],
+    "separator": ".",
+    "allow_subtrees": [
+      [
+        "joy",
+        "surprise"
+      ],
+      [
+        "joy",
+        "affection"
+      ],
+      [
+        "joy",
+        "calm"
+      ],
+      [
+        "joy",
+        "sadness"
+      ],
+      [
+        "sadness",
+        "affection"
+      ],
+      [
+        "sadness",
+        "fear"
+      ],
+      [
+        "sadness",
+        "anger"
+      ],
+      [
+        "sadness",
+        "calm"
+      ],
+      [
+        "fear",
+        "surprise"
+      ],
+      [
+        "fear",
+        "affection"
+      ],
+      [
+        "fear",
+        "anger"
+      ],
+      [
+        "anger",
+        "disgust"
+      ],
+      [
+        "calm",
+        "affection"
+      ],
+      [
+        "affection",
+        "surprise"
+      ],
+      [
+        "surprise",
+        "disgust"
+      ],
+      [
+        "joy.relief",
+        "fear.worry"
+      ]
+    ],
+    "deny_subtrees": [
+      [
+        "joy.delight.elation",
+        "sadness.grief"
+      ],
+      [
+        "joy.delight.elation",
+        "calm.serenity"
+      ],
+      [
+        "fear.panic",
+        "affection.trust"
+      ]
+    ],
+    "symmetric": true,
+    "precedence": "deny > allow > reject",
+    "blend_requires": "emotion",
+    "fallback": "nearest supported primary ancestor, then nearest compatible supported secondary ancestor, then omit unsupported cues; strict rejects any loss"
+  },
+  "version": "1.0",
+  "namespace": "urn:opennarration:onml:1",
+  "default_style": "narrative",
+  "standard_styles": [
+    {
+      "id": "neutral",
+      "group": 1,
+      "label_en": "neutral",
+      "label_de": "neutral",
+      "needs_model_capability": false
+    },
+    {
+      "id": "narrative",
+      "group": 1,
+      "label_en": "narrative",
+      "label_de": "erzählend",
+      "needs_model_capability": false
+    },
+    {
+      "id": "atmospheric",
+      "group": 2,
+      "label_en": "atmospheric",
+      "label_de": "atmosphärisch",
+      "needs_model_capability": false
+    },
+    {
+      "id": "suspenseful",
+      "group": 2,
+      "label_en": "suspenseful",
+      "label_de": "spannungsvoll",
+      "needs_model_capability": false
+    },
+    {
+      "id": "thoughtful",
+      "group": 3,
+      "label_en": "thoughtful",
+      "label_de": "nachdenklich",
+      "needs_model_capability": false
+    },
+    {
+      "id": "solemn",
+      "group": 3,
+      "label_en": "solemn",
+      "label_de": "feierlich",
+      "needs_model_capability": false
+    },
+    {
+      "id": "energetic",
+      "group": 4,
+      "label_en": "energetic",
+      "label_de": "energisch",
+      "needs_model_capability": false
+    },
+    {
+      "id": "urgent",
+      "group": 4,
+      "label_en": "urgent",
+      "label_de": "dringlich",
+      "needs_model_capability": false
+    },
+    {
+      "id": "ironic",
+      "group": 5,
+      "label_en": "ironic",
+      "label_de": "ironisch",
+      "needs_model_capability": false
+    },
+    {
+      "id": "sarcastic",
+      "group": 5,
+      "label_en": "sarcastic",
+      "label_de": "sarkastisch",
+      "needs_model_capability": false
+    },
+    {
+      "id": "whispered",
+      "group": 6,
+      "label_en": "whispered",
+      "label_de": "flüsternd",
+      "needs_model_capability": true
+    },
+    {
+      "id": "shouted",
+      "group": 6,
+      "label_en": "shouted",
+      "label_de": "gerufen",
+      "needs_model_capability": true
+    }
+  ],
+  "parameter_ranges": [
+    {
+      "name": "intensity",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "unit": ""
+    },
+    {
+      "name": "rate",
+      "min": 0.5,
+      "max": 2,
+      "default": 1,
+      "unit": "x"
+    },
+    {
+      "name": "pitch",
+      "min": -6,
+      "max": 6,
+      "default": 0,
+      "unit": "semitones"
+    },
+    {
+      "name": "gain",
+      "min": -12,
+      "max": 6,
+      "default": 0,
+      "unit": "dB"
+    }
+  ],
+  "pause_ms": {
+    "min": 0,
+    "max": 30000
+  },
+  "em_levels": [
+    "none",
+    "reduced",
+    "moderate",
+    "strong"
+  ],
+  "alphabets": [
+    "ipa",
+    "x-sampa"
+  ],
+  "required_roles": [
+    "narrator"
+  ],
+  "id_pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+  "max_id_length": 64,
+  "elements": [
+    {
+      "name": "book",
+      "content": "elements",
+      "spoken": false,
+      "children": [
+        "meta",
+        "roles",
+        "styles",
+        "body"
+      ],
+      "attributes": [
+        {
+          "name": "xmlns",
+          "required": true,
+          "kind": "namespace"
+        },
+        {
+          "name": "version",
+          "required": true,
+          "kind": "version"
+        },
+        {
+          "name": "lang",
+          "required": true,
+          "kind": "lang"
+        }
+      ]
+    },
+    {
+      "name": "meta",
+      "content": "elements",
+      "spoken": false,
+      "children": [
+        "title",
+        "author",
+        "source"
+      ],
+      "attributes": []
+    },
+    {
+      "name": "title",
+      "content": "text",
+      "spoken": false,
+      "children": [],
+      "attributes": []
+    },
+    {
+      "name": "author",
+      "content": "text",
+      "spoken": false,
+      "children": [],
+      "attributes": []
+    },
+    {
+      "name": "source",
+      "content": "text",
+      "spoken": false,
+      "children": [],
+      "attributes": []
+    },
+    {
+      "name": "roles",
+      "content": "elements",
+      "spoken": false,
+      "children": [
+        "role"
+      ],
+      "attributes": []
+    },
+    {
+      "name": "role",
+      "content": "empty",
+      "spoken": false,
+      "children": [],
+      "attributes": [
+        {
+          "name": "id",
+          "required": true,
+          "kind": "id"
+        },
+        {
+          "name": "name",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "name": "description",
+          "required": false,
+          "kind": "text"
+        },
+        {
+          "name": "default-style",
+          "required": false,
+          "kind": "ref:style"
+        },
+        {
+          "name": "lang",
+          "required": false,
+          "kind": "lang"
+        }
+      ]
+    },
+    {
+      "name": "styles",
+      "content": "elements",
+      "spoken": false,
+      "children": [
+        "style"
+      ],
+      "attributes": []
+    },
+    {
+      "name": "style",
+      "content": "empty",
+      "spoken": false,
+      "children": [],
+      "attributes": [
+        {
+          "name": "id",
+          "required": true,
+          "kind": "id"
+        },
+        {
+          "name": "description",
+          "required": false,
+          "kind": "text"
+        },
+        {
+          "name": "extends",
+          "required": false,
+          "kind": "ref:style"
+        }
+      ]
+    },
+    {
+      "name": "body",
+      "content": "elements",
+      "spoken": false,
+      "children": [
+        "chapter"
+      ],
+      "attributes": []
+    },
+    {
+      "name": "chapter",
+      "content": "elements",
+      "spoken": false,
+      "children": [
+        "heading",
+        "scene",
+        "say",
+        "skip",
+        "direction",
+        "pause"
+      ],
+      "attributes": [
+        {
+          "name": "id",
+          "required": true,
+          "kind": "id"
+        },
+        {
+          "name": "title",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "name": "style",
+          "required": false,
+          "kind": "ref:style"
+        }
+      ]
+    },
+    {
+      "name": "scene",
+      "content": "elements",
+      "spoken": false,
+      "children": [
+        "heading",
+        "say",
+        "skip",
+        "direction",
+        "pause"
+      ],
+      "attributes": [
+        {
+          "name": "id",
+          "required": true,
+          "kind": "id"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "kind": "text"
+        },
+        {
+          "name": "style",
+          "required": false,
+          "kind": "ref:style"
+        }
+      ]
+    },
+    {
+      "name": "heading",
+      "content": "inline",
+      "spoken": true,
+      "children": [
+        "em",
+        "span",
+        "pronounce",
+        "verse",
+        "pause"
+      ],
+      "attributes": [
+        {
+          "name": "id",
+          "required": true,
+          "kind": "id"
+        },
+        {
+          "name": "speak",
+          "required": false,
+          "kind": "bool"
+        },
+        {
+          "name": "role",
+          "required": false,
+          "kind": "ref:role"
+        },
+        {
+          "name": "lang",
+          "required": false,
+          "kind": "lang"
+        },
+        {
+          "name": "src",
+          "required": false,
+          "kind": "token"
+        },
+        {
+          "name": "style",
+          "required": false,
+          "kind": "ref:style"
+        },
+        {
+          "name": "emotion",
+          "required": false,
+          "kind": "enum:emotion"
+        },
+        {
+          "name": "blend",
+          "required": false,
+          "kind": "enum:emotion"
+        },
+        {
+          "name": "intensity",
+          "required": false,
+          "kind": "number:intensity"
+        },
+        {
+          "name": "rate",
+          "required": false,
+          "kind": "number:rate"
+        },
+        {
+          "name": "pitch",
+          "required": false,
+          "kind": "number:pitch"
+        },
+        {
+          "name": "gain",
+          "required": false,
+          "kind": "number:gain"
+        }
+      ]
+    },
+    {
+      "name": "say",
+      "content": "inline",
+      "spoken": true,
+      "children": [
+        "em",
+        "span",
+        "pronounce",
+        "verse",
+        "pause"
+      ],
+      "attributes": [
+        {
+          "name": "id",
+          "required": true,
+          "kind": "id"
+        },
+        {
+          "name": "role",
+          "required": true,
+          "kind": "ref:role"
+        },
+        {
+          "name": "lang",
+          "required": false,
+          "kind": "lang"
+        },
+        {
+          "name": "src",
+          "required": false,
+          "kind": "token"
+        },
+        {
+          "name": "style",
+          "required": false,
+          "kind": "ref:style"
+        },
+        {
+          "name": "emotion",
+          "required": false,
+          "kind": "enum:emotion"
+        },
+        {
+          "name": "blend",
+          "required": false,
+          "kind": "enum:emotion"
+        },
+        {
+          "name": "intensity",
+          "required": false,
+          "kind": "number:intensity"
+        },
+        {
+          "name": "rate",
+          "required": false,
+          "kind": "number:rate"
+        },
+        {
+          "name": "pitch",
+          "required": false,
+          "kind": "number:pitch"
+        },
+        {
+          "name": "gain",
+          "required": false,
+          "kind": "number:gain"
+        }
+      ]
+    },
+    {
+      "name": "skip",
+      "content": "text",
+      "spoken": false,
+      "children": [],
+      "attributes": [
+        {
+          "name": "id",
+          "required": true,
+          "kind": "id"
+        },
+        {
+          "name": "type",
+          "required": true,
+          "kind": "token"
+        },
+        {
+          "name": "reason",
+          "required": true,
+          "kind": "text"
+        },
+        {
+          "name": "src",
+          "required": false,
+          "kind": "token"
+        }
+      ]
+    },
+    {
+      "name": "direction",
+      "content": "text",
+      "spoken": false,
+      "children": [],
+      "attributes": [
+        {
+          "name": "id",
+          "required": true,
+          "kind": "id"
+        },
+        {
+          "name": "src",
+          "required": false,
+          "kind": "token"
+        }
+      ]
+    },
+    {
+      "name": "pause",
+      "content": "empty",
+      "spoken": false,
+      "children": [],
+      "attributes": [
+        {
+          "name": "ms",
+          "required": true,
+          "kind": "integer:pause_ms"
+        }
+      ]
+    },
+    {
+      "name": "em",
+      "content": "inline",
+      "spoken": true,
+      "children": [
+        "em",
+        "span",
+        "pronounce",
+        "pause"
+      ],
+      "attributes": [
+        {
+          "name": "level",
+          "required": false,
+          "kind": "enum:em_level"
+        }
+      ]
+    },
+    {
+      "name": "span",
+      "content": "inline",
+      "spoken": true,
+      "children": [
+        "em",
+        "span",
+        "pronounce",
+        "pause"
+      ],
+      "attributes": [
+        {
+          "name": "lang",
+          "required": true,
+          "kind": "lang"
+        }
+      ]
+    },
+    {
+      "name": "pronounce",
+      "content": "text",
+      "spoken": true,
+      "children": [],
+      "attributes": [
+        {
+          "name": "as",
+          "required": false,
+          "kind": "text"
+        },
+        {
+          "name": "ph",
+          "required": false,
+          "kind": "text"
+        },
+        {
+          "name": "alphabet",
+          "required": false,
+          "kind": "enum:alphabet"
+        }
+      ]
+    },
+    {
+      "name": "verse",
+      "content": "inline",
+      "spoken": true,
+      "children": [
+        "em",
+        "span",
+        "pronounce",
+        "pause"
+      ],
+      "attributes": []
+    },
+    {
+      "name": "list",
+      "content": "elements",
+      "spoken": false,
+      "children": [
+        "item"
+      ],
+      "attributes": [
+        {
+          "name": "xmlns",
+          "required": true,
+          "kind": "namespace"
+        },
+        {
+          "name": "version",
+          "required": true,
+          "kind": "version"
+        },
+        {
+          "name": "title",
+          "required": true,
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "content": "elements",
+      "spoken": false,
+      "children": [
+        "book",
+        "list"
+      ],
+      "attributes": [
+        {
+          "name": "id",
+          "required": true,
+          "kind": "id"
+        },
+        {
+          "name": "next",
+          "required": false,
+          "kind": "ref:item"
+        },
+        {
+          "name": "href",
+          "required": false,
+          "kind": "path"
+        }
+      ]
+    }
+  ],
+  "error_codes": [
+    {
+      "code": "xml_syntax",
+      "message": "the document is not well-formed XML"
+    },
+    {
+      "code": "invalid_encoding",
+      "message": "the document is not valid UTF-8"
+    },
+    {
+      "code": "unsupported_encoding",
+      "message": "only UTF-8 is supported"
+    },
+    {
+      "code": "input_too_large",
+      "message": "the document exceeds the size limit"
+    },
+    {
+      "code": "depth_exceeded",
+      "message": "the document is nested too deeply"
+    },
+    {
+      "code": "too_many_nodes",
+      "message": "the document contains too many nodes"
+    },
+    {
+      "code": "dtd_forbidden",
+      "message": "DTDs and document type declarations are not allowed"
+    },
+    {
+      "code": "entity_forbidden",
+      "message": "only the five predefined entities and character references are allowed"
+    },
+    {
+      "code": "processing_instruction_forbidden",
+      "message": "processing instructions are not allowed"
+    },
+    {
+      "code": "xinclude_forbidden",
+      "message": "XInclude is not allowed"
+    },
+    {
+      "code": "unsupported_version",
+      "message": "unsupported ONML version"
+    },
+    {
+      "code": "wrong_namespace",
+      "message": "the namespace must be urn:opennarration:onml:1"
+    },
+    {
+      "code": "item_target",
+      "message": "an item requires exactly one href, book or list"
+    },
+    {
+      "code": "invalid_path",
+      "message": "expected a relative local ONML path"
+    },
+    {
+      "code": "unknown_next",
+      "message": "next must name a sibling item"
+    },
+    {
+      "code": "multiple_previous",
+      "message": "an item cannot have two predecessors"
+    },
+    {
+      "code": "disconnected_list",
+      "message": "the list must form one connected chain"
+    },
+    {
+      "code": "order_cycle",
+      "message": "next links contain a cycle"
+    },
+    {
+      "code": "file_cycle",
+      "message": "list references an ancestor file"
+    },
+    {
+      "code": "file_unavailable",
+      "message": "referenced ONML file is unavailable"
+    },
+    {
+      "code": "list_limit",
+      "message": "list depth, expanded entries or byte limit exceeded"
+    },
+    {
+      "code": "wrong_root",
+      "message": "the root element must be book or list"
+    },
+    {
+      "code": "empty_document",
+      "message": "the document has no root element"
+    },
+    {
+      "code": "unexpected_element",
+      "message": "unknown element or element in the wrong place"
+    },
+    {
+      "code": "unexpected_text",
+      "message": "text is not allowed here"
+    },
+    {
+      "code": "missing_element",
+      "message": "a required element is missing"
+    },
+    {
+      "code": "unknown_attribute",
+      "message": "unknown attribute"
+    },
+    {
+      "code": "missing_attribute",
+      "message": "a required attribute is missing"
+    },
+    {
+      "code": "duplicate_attribute",
+      "message": "duplicate attribute"
+    },
+    {
+      "code": "invalid_value",
+      "message": "invalid attribute value"
+    },
+    {
+      "code": "invalid_char",
+      "message": "the document contains a character that XML does not allow"
+    },
+    {
+      "code": "invalid_id",
+      "message": "ids must be ASCII, start with a letter and use only letters, digits, _ and -"
+    },
+    {
+      "code": "duplicate_id",
+      "message": "id is not unique in the document"
+    },
+    {
+      "code": "missing_narrator_role",
+      "message": "the role narrator is required"
+    },
+    {
+      "code": "unknown_role",
+      "message": "reference to an undeclared role"
+    },
+    {
+      "code": "unknown_emotion",
+      "message": "use an emotion path from the ONML vocabulary"
+    },
+    {
+      "code": "missing_emotion",
+      "message": "blend requires a primary emotion"
+    },
+    {
+      "code": "emotion_conflict",
+      "message": "this blend is not permitted with the primary emotion"
+    },
+    {
+      "code": "unknown_style",
+      "message": "reference to an undeclared style"
+    },
+    {
+      "code": "style_cycle",
+      "message": "style inheritance contains a cycle"
+    },
+    {
+      "code": "reserved_style_id",
+      "message": "the id is a standard style and cannot be redeclared"
+    },
+    {
+      "code": "nested_scene",
+      "message": "scenes cannot be nested"
+    },
+    {
+      "code": "out_of_range",
+      "message": "value is outside the allowed range"
+    },
+    {
+      "code": "empty_content",
+      "message": "the element has no content"
+    }
+  ]
+}

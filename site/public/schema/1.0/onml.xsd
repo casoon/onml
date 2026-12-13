@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:o="urn:opennarration:onml:1" targetNamespace="urn:opennarration:onml:1" elementFormDefault="qualified" version="1.0">
+  <xs:simpleType name="identifier">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z][A-Za-z0-9_-]*" />
+      <xs:maxLength value="64" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="path">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[^/:?#%\\]+(/[^/:?#%\\]+)*[.]onml" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="language">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[a-zA-Z]{2,3}(-[a-zA-Z0-9]{1,8})*" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="nonempty">
+    <xs:restriction base="xs:string">
+      <xs:pattern value=".*\S.*" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="delay">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="0" />
+      <xs:maxInclusive value="30000" />
+      <xs:pattern value="-?[0-9]{1,15}" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="speak">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="true" />
+      <xs:enumeration value="false" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="level">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="none" />
+      <xs:enumeration value="reduced" />
+      <xs:enumeration value="moderate" />
+      <xs:enumeration value="strong" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="alphabet">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ipa" />
+      <xs:enumeration value="x-sampa" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="emotion">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="neutral" />
+      <xs:enumeration value="joy" />
+      <xs:enumeration value="joy.relief" />
+      <xs:enumeration value="joy.relief.gratitude" />
+      <xs:enumeration value="joy.delight" />
+      <xs:enumeration value="joy.delight.elation" />
+      <xs:enumeration value="sadness" />
+      <xs:enumeration value="sadness.longing" />
+      <xs:enumeration value="sadness.grief" />
+      <xs:enumeration value="sadness.grief.despair" />
+      <xs:enumeration value="fear" />
+      <xs:enumeration value="fear.worry" />
+      <xs:enumeration value="fear.worry.dread" />
+      <xs:enumeration value="fear.panic" />
+      <xs:enumeration value="anger" />
+      <xs:enumeration value="anger.irritation" />
+      <xs:enumeration value="anger.rage" />
+      <xs:enumeration value="surprise" />
+      <xs:enumeration value="surprise.wonder" />
+      <xs:enumeration value="surprise.shock" />
+      <xs:enumeration value="affection" />
+      <xs:enumeration value="affection.tenderness" />
+      <xs:enumeration value="affection.trust" />
+      <xs:enumeration value="disgust" />
+      <xs:enumeration value="disgust.contempt" />
+      <xs:enumeration value="disgust.revulsion" />
+      <xs:enumeration value="calm" />
+      <xs:enumeration value="calm.serenity" />
+      <xs:enumeration value="calm.confidence" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="intensity">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0" />
+      <xs:maxInclusive value="1" />
+      <xs:pattern value="[+-]?[0-9]+(\.[0-9]+)?" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="rate">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0.5" />
+      <xs:maxInclusive value="2" />
+      <xs:pattern value="[+-]?[0-9]+(\.[0-9]+)?" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="pitch">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="-6" />
+      <xs:maxInclusive value="6" />
+      <xs:pattern value="[+-]?[0-9]+(\.[0-9]+)?" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="gain">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="-12" />
+      <xs:maxInclusive value="6" />
+      <xs:pattern value="[+-]?[0-9]+(\.[0-9]+)?" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="book">
+    <xs:sequence>
+      <xs:element name="meta" type="o:meta" />
+      <xs:element name="roles" type="o:roles" />
+      <xs:element name="styles" type="o:styles" minOccurs="0" />
+      <xs:element name="body" type="o:body" />
+    </xs:sequence>
+    <xs:attribute name="version" type="xs:string" use="required" fixed="1.0" />
+    <xs:attribute name="lang" type="o:language" use="required" />
+  </xs:complexType>
+  <xs:complexType name="meta">
+    <xs:all>
+      <xs:element name="title" type="o:title" />
+      <xs:element name="author" type="o:author" minOccurs="0" />
+      <xs:element name="source" type="o:source" minOccurs="0" />
+    </xs:all>
+  </xs:complexType>
+  <xs:complexType name="title">
+    <xs:simpleContent>
+      <xs:extension base="o:nonempty" />
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="author">
+    <xs:simpleContent>
+      <xs:extension base="xs:string" />
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="source">
+    <xs:simpleContent>
+      <xs:extension base="xs:string" />
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="roles">
+    <xs:choice minOccurs="1" maxOccurs="unbounded">
+      <xs:element name="role" type="o:role" />
+    </xs:choice>
+  </xs:complexType>
+  <xs:complexType name="role">
+    <xs:attribute name="id" type="o:identifier" use="required" />
+    <xs:attribute name="name" type="o:nonempty" use="required" />
+    <xs:attribute name="description" type="xs:string" />
+    <xs:attribute name="default-style" type="o:identifier" />
+    <xs:attribute name="lang" type="o:language" />
+  </xs:complexType>
+  <xs:complexType name="styles">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="style" type="o:style" />
+    </xs:choice>
+  </xs:complexType>
+  <xs:complexType name="style">
+    <xs:attribute name="id" type="o:identifier" use="required" />
+    <xs:attribute name="description" type="xs:string" />
+    <xs:attribute name="extends" type="o:identifier" />
+  </xs:complexType>
+  <xs:complexType name="body">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="chapter" type="o:chapter" />
+    </xs:choice>
+  </xs:complexType>
+  <xs:complexType name="chapter">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="heading" type="o:heading" />
+      <xs:element name="scene" type="o:scene" />
+      <xs:element name="say" type="o:say" />
+      <xs:element name="skip" type="o:skip" />
+      <xs:element name="direction" type="o:direction" />
+      <xs:element name="pause" type="o:pause" />
+    </xs:choice>
+    <xs:attribute name="id" type="o:identifier" use="required" />
+    <xs:attribute name="title" type="o:nonempty" use="required" />
+    <xs:attribute name="style" type="o:identifier" />
+  </xs:complexType>
+  <xs:complexType name="scene">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="heading" type="o:heading" />
+      <xs:element name="say" type="o:say" />
+      <xs:element name="skip" type="o:skip" />
+      <xs:element name="direction" type="o:direction" />
+      <xs:element name="pause" type="o:pause" />
+    </xs:choice>
+    <xs:attribute name="id" type="o:identifier" use="required" />
+    <xs:attribute name="title" type="xs:string" />
+    <xs:attribute name="style" type="o:identifier" />
+  </xs:complexType>
+  <xs:complexType name="heading" mixed="true">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="em" type="o:em" />
+      <xs:element name="span" type="o:span" />
+      <xs:element name="pronounce" type="o:pronounce" />
+      <xs:element name="verse" type="o:verse" />
+      <xs:element name="pause" type="o:pause" />
+    </xs:choice>
+    <xs:attribute name="id" type="o:identifier" use="required" />
+    <xs:attribute name="speak" type="o:speak" default="true" />
+    <xs:attribute name="role" type="o:identifier" />
+    <xs:attribute name="lang" type="o:language" />
+    <xs:attribute name="src" type="o:identifier" />
+    <xs:attribute name="style" type="o:identifier" />
+    <xs:attribute name="emotion" type="o:emotion" />
+    <xs:attribute name="blend" type="o:emotion" />
+    <xs:attribute name="intensity" type="o:intensity" />
+    <xs:attribute name="rate" type="o:rate" />
+    <xs:attribute name="pitch" type="o:pitch" />
+    <xs:attribute name="gain" type="o:gain" />
+  </xs:complexType>
+  <xs:complexType name="say" mixed="true">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="em" type="o:em" />
+      <xs:element name="span" type="o:span" />
+      <xs:element name="pronounce" type="o:pronounce" />
+      <xs:element name="verse" type="o:verse" />
+      <xs:element name="pause" type="o:pause" />
+    </xs:choice>
+    <xs:attribute name="id" type="o:identifier" use="required" />
+    <xs:attribute name="role" type="o:identifier" use="required" />
+    <xs:attribute name="lang" type="o:language" />
+    <xs:attribute name="src" type="o:identifier" />
+    <xs:attribute name="style" type="o:identifier" />
+    <xs:attribute name="emotion" type="o:emotion" />
+    <xs:attribute name="blend" type="o:emotion" />
+    <xs:attribute name="intensity" type="o:intensity" />
+    <xs:attribute name="rate" type="o:rate" />
+    <xs:attribute name="pitch" type="o:pitch" />
+    <xs:attribute name="gain" type="o:gain" />
+  </xs:complexType>
+  <xs:complexType name="skip">
+    <xs:simpleContent>
+      <xs:extension base="o:nonempty">
+        <xs:attribute name="id" type="o:identifier" use="required" />
+        <xs:attribute name="type" type="o:identifier" use="required" />
+        <xs:attribute name="reason" type="o:nonempty" use="required" />
+        <xs:attribute name="src" type="o:identifier" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="direction">
+    <xs:simpleContent>
+      <xs:extension base="o:nonempty">
+        <xs:attribute name="id" type="o:identifier" use="required" />
+        <xs:attribute name="src" type="o:identifier" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="pause">
+    <xs:attribute name="ms" type="o:delay" use="required" />
+  </xs:complexType>
+  <xs:complexType name="em" mixed="true">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="em" type="o:em" />
+      <xs:element name="span" type="o:span" />
+      <xs:element name="pronounce" type="o:pronounce" />
+      <xs:element name="pause" type="o:pause" />
+    </xs:choice>
+    <xs:attribute name="level" type="o:level" />
+  </xs:complexType>
+  <xs:complexType name="span" mixed="true">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="em" type="o:em" />
+      <xs:element name="span" type="o:span" />
+      <xs:element name="pronounce" type="o:pronounce" />
+      <xs:element name="pause" type="o:pause" />
+    </xs:choice>
+    <xs:attribute name="lang" type="o:language" use="required" />
+  </xs:complexType>
+  <xs:complexType name="pronounce">
+    <xs:simpleContent>
+      <xs:extension base="o:nonempty">
+        <xs:attribute name="as" type="o:nonempty" />
+        <xs:attribute name="ph" type="o:nonempty" />
+        <xs:attribute name="alphabet" type="o:alphabet" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="verse" mixed="true">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="em" type="o:em" />
+      <xs:element name="span" type="o:span" />
+      <xs:element name="pronounce" type="o:pronounce" />
+      <xs:element name="pause" type="o:pause" />
+    </xs:choice>
+  </xs:complexType>
+  <xs:complexType name="list">
+    <xs:choice minOccurs="1" maxOccurs="unbounded">
+      <xs:element name="item" type="o:item" />
+    </xs:choice>
+    <xs:attribute name="version" type="xs:string" use="required" fixed="1.0" />
+    <xs:attribute name="title" type="o:nonempty" use="required" />
+  </xs:complexType>
+  <xs:complexType name="item">
+    <xs:choice minOccurs="0" maxOccurs="1">
+      <xs:element ref="o:book" />
+      <xs:element ref="o:list" />
+    </xs:choice>
+    <xs:attribute name="id" type="o:identifier" use="required" />
+    <xs:attribute name="next" type="o:identifier" />
+    <xs:attribute name="href" type="o:path" />
+  </xs:complexType>
+  <xs:element name="list" type="o:list">
+    <xs:key name="itemIds">
+      <xs:selector xpath="o:item" />
+      <xs:field xpath="@id" />
+    </xs:key>
+    <xs:keyref name="nextIds" refer="o:itemIds">
+      <xs:selector xpath="o:item" />
+      <xs:field xpath="@next" />
+    </xs:keyref>
+  </xs:element>
+  <xs:element name="book" type="o:book">
+    <xs:unique name="ids">
+      <xs:selector xpath=".//*" />
+      <xs:field xpath="@id" />
+    </xs:unique>
+    <xs:key name="roles">
+      <xs:selector xpath="o:roles/o:role" />
+      <xs:field xpath="@id" />
+    </xs:key>
+    <xs:keyref name="speakers" refer="o:roles">
+      <xs:selector xpath=".//o:say|.//o:heading" />
+      <xs:field xpath="@role" />
+    </xs:keyref>
+  </xs:element>
+</xs:schema>

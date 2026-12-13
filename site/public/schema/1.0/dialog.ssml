@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<speak version="1.1" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="de">
+  <p>
+    <s>Nur ein Boot lag noch am Steg.</s>
+    <s>Hörst du das?</s>
+    <break time="450ms"/>
+    <s>Das ist nur das Wasser.</s>
+  </p>
+</speak>

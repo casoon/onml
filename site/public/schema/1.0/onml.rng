@@ -1,0 +1,726 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<grammar xmlns="http://relaxng.org/ns/structure/1.0" ns="urn:opennarration:onml:1" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <start>
+    <choice>
+      <ref name="book" />
+      <ref name="list" />
+    </choice>
+  </start>
+  <define name="book">
+    <element name="book">
+      <attribute name="version" ns="">
+        <value type="string">1.0</value>
+      </attribute>
+      <attribute name="lang" ns="">
+        <data type="string">
+          <param name="pattern">[a-zA-Z]{2,3}(-[a-zA-Z0-9]{1,8})*</param>
+        </data>
+      </attribute>
+      <ref name="meta" />
+      <ref name="roles" />
+      <optional>
+        <ref name="styles" />
+      </optional>
+      <ref name="body" />
+    </element>
+  </define>
+  <define name="meta">
+    <element name="meta">
+      <interleave>
+        <ref name="title" />
+        <optional>
+          <ref name="author" />
+        </optional>
+        <optional>
+          <ref name="source" />
+        </optional>
+      </interleave>
+    </element>
+  </define>
+  <define name="title">
+    <element name="title">
+      <data type="string">
+        <param name="pattern">.*\S.*</param>
+      </data>
+    </element>
+  </define>
+  <define name="author">
+    <element name="author">
+      <text />
+    </element>
+  </define>
+  <define name="source">
+    <element name="source">
+      <text />
+    </element>
+  </define>
+  <define name="roles">
+    <element name="roles">
+      <oneOrMore>
+        <choice>
+          <ref name="role" />
+        </choice>
+      </oneOrMore>
+    </element>
+  </define>
+  <define name="role">
+    <element name="role">
+      <attribute name="id" ns="">
+        <data type="string">
+          <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+          <param name="maxLength">64</param>
+        </data>
+      </attribute>
+      <attribute name="name" ns="">
+        <data type="string">
+          <param name="pattern">.*\S.*</param>
+        </data>
+      </attribute>
+      <optional>
+        <attribute name="description" ns="">
+          <text />
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="default-style" ns="">
+          <data type="string">
+            <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+            <param name="maxLength">64</param>
+          </data>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="lang" ns="">
+          <data type="string">
+            <param name="pattern">[a-zA-Z]{2,3}(-[a-zA-Z0-9]{1,8})*</param>
+          </data>
+        </attribute>
+      </optional>
+      <empty />
+    </element>
+  </define>
+  <define name="styles">
+    <element name="styles">
+      <zeroOrMore>
+        <choice>
+          <ref name="style" />
+        </choice>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="style">
+    <element name="style">
+      <attribute name="id" ns="">
+        <data type="string">
+          <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+          <param name="maxLength">64</param>
+        </data>
+      </attribute>
+      <optional>
+        <attribute name="description" ns="">
+          <text />
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="extends" ns="">
+          <data type="string">
+            <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+            <param name="maxLength">64</param>
+          </data>
+        </attribute>
+      </optional>
+      <empty />
+    </element>
+  </define>
+  <define name="body">
+    <element name="body">
+      <zeroOrMore>
+        <choice>
+          <ref name="chapter" />
+        </choice>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="chapter">
+    <element name="chapter">
+      <attribute name="id" ns="">
+        <data type="string">
+          <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+          <param name="maxLength">64</param>
+        </data>
+      </attribute>
+      <attribute name="title" ns="">
+        <data type="string">
+          <param name="pattern">.*\S.*</param>
+        </data>
+      </attribute>
+      <optional>
+        <attribute name="style" ns="">
+          <data type="string">
+            <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+            <param name="maxLength">64</param>
+          </data>
+        </attribute>
+      </optional>
+      <zeroOrMore>
+        <choice>
+          <ref name="heading" />
+          <ref name="scene" />
+          <ref name="say" />
+          <ref name="skip" />
+          <ref name="direction" />
+          <ref name="pause" />
+        </choice>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="scene">
+    <element name="scene">
+      <attribute name="id" ns="">
+        <data type="string">
+          <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+          <param name="maxLength">64</param>
+        </data>
+      </attribute>
+      <optional>
+        <attribute name="title" ns="">
+          <text />
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="style" ns="">
+          <data type="string">
+            <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+            <param name="maxLength">64</param>
+          </data>
+        </attribute>
+      </optional>
+      <zeroOrMore>
+        <choice>
+          <ref name="heading" />
+          <ref name="say" />
+          <ref name="skip" />
+          <ref name="direction" />
+          <ref name="pause" />
+        </choice>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="heading">
+    <element name="heading">
+      <attribute name="id" ns="">
+        <data type="string">
+          <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+          <param name="maxLength">64</param>
+        </data>
+      </attribute>
+      <optional>
+        <attribute name="speak" ns="">
+          <choice>
+            <value type="string">true</value>
+            <value type="string">false</value>
+          </choice>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="role" ns="">
+          <data type="string">
+            <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+            <param name="maxLength">64</param>
+          </data>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="lang" ns="">
+          <data type="string">
+            <param name="pattern">[a-zA-Z]{2,3}(-[a-zA-Z0-9]{1,8})*</param>
+          </data>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="src" ns="">
+          <data type="string">
+            <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+            <param name="maxLength">64</param>
+          </data>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="style" ns="">
+          <data type="string">
+            <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+            <param name="maxLength">64</param>
+          </data>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="emotion" ns="">
+          <choice>
+            <value type="string">neutral</value>
+            <value type="string">joy</value>
+            <value type="string">joy.relief</value>
+            <value type="string">joy.relief.gratitude</value>
+            <value type="string">joy.delight</value>
+            <value type="string">joy.delight.elation</value>
+            <value type="string">sadness</value>
+            <value type="string">sadness.longing</value>
+            <value type="string">sadness.grief</value>
+            <value type="string">sadness.grief.despair</value>
+            <value type="string">fear</value>
+            <value type="string">fear.worry</value>
+            <value type="string">fear.worry.dread</value>
+            <value type="string">fear.panic</value>
+            <value type="string">anger</value>
+            <value type="string">anger.irritation</value>
+            <value type="string">anger.rage</value>
+            <value type="string">surprise</value>
+            <value type="string">surprise.wonder</value>
+            <value type="string">surprise.shock</value>
+            <value type="string">affection</value>
+            <value type="string">affection.tenderness</value>
+            <value type="string">affection.trust</value>
+            <value type="string">disgust</value>
+            <value type="string">disgust.contempt</value>
+            <value type="string">disgust.revulsion</value>
+            <value type="string">calm</value>
+            <value type="string">calm.serenity</value>
+            <value type="string">calm.confidence</value>
+          </choice>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="blend" ns="">
+          <choice>
+            <value type="string">neutral</value>
+            <value type="string">joy</value>
+            <value type="string">joy.relief</value>
+            <value type="string">joy.relief.gratitude</value>
+            <value type="string">joy.delight</value>
+            <value type="string">joy.delight.elation</value>
+            <value type="string">sadness</value>
+            <value type="string">sadness.longing</value>
+            <value type="string">sadness.grief</value>
+            <value type="string">sadness.grief.despair</value>
+            <value type="string">fear</value>
+            <value type="string">fear.worry</value>
+            <value type="string">fear.worry.dread</value>
+            <value type="string">fear.panic</value>
+            <value type="string">anger</value>
+            <value type="string">anger.irritation</value>
+            <value type="string">anger.rage</value>
+            <value type="string">surprise</value>
+            <value type="string">surprise.wonder</value>
+            <value type="string">surprise.shock</value>
+            <value type="string">affection</value>
+            <value type="string">affection.tenderness</value>
+            <value type="string">affection.trust</value>
+            <value type="string">disgust</value>
+            <value type="string">disgust.contempt</value>
+            <value type="string">disgust.revulsion</value>
+            <value type="string">calm</value>
+            <value type="string">calm.serenity</value>
+            <value type="string">calm.confidence</value>
+          </choice>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="intensity" ns="">
+          <data type="decimal">
+            <param name="minInclusive">0</param>
+            <param name="maxInclusive">1</param>
+            <param name="pattern">[+-]?[0-9]+(\.[0-9]+)?</param>
+          </data>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="rate" ns="">
+          <data type="decimal">
+            <param name="minInclusive">0.5</param>
+            <param name="maxInclusive">2</param>
+            <param name="pattern">[+-]?[0-9]+(\.[0-9]+)?</param>
+          </data>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="pitch" ns="">
+          <data type="decimal">
+            <param name="minInclusive">-6</param>
+            <param name="maxInclusive">6</param>
+            <param name="pattern">[+-]?[0-9]+(\.[0-9]+)?</param>
+          </data>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="gain" ns="">
+          <data type="decimal">
+            <param name="minInclusive">-12</param>
+            <param name="maxInclusive">6</param>
+            <param name="pattern">[+-]?[0-9]+(\.[0-9]+)?</param>
+          </data>
+        </attribute>
+      </optional>
+      <mixed>
+        <zeroOrMore>
+          <choice>
+            <ref name="em" />
+            <ref name="span" />
+            <ref name="pronounce" />
+            <ref name="verse" />
+            <ref name="pause" />
+          </choice>
+        </zeroOrMore>
+      </mixed>
+    </element>
+  </define>
+  <define name="say">
+    <element name="say">
+      <attribute name="id" ns="">
+        <data type="string">
+          <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+          <param name="maxLength">64</param>
+        </data>
+      </attribute>
+      <attribute name="role" ns="">
+        <data type="string">
+          <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+          <param name="maxLength">64</param>
+        </data>
+      </attribute>
+      <optional>
+        <attribute name="lang" ns="">
+          <data type="string">
+            <param name="pattern">[a-zA-Z]{2,3}(-[a-zA-Z0-9]{1,8})*</param>
+          </data>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="src" ns="">
+          <data type="string">
+            <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+            <param name="maxLength">64</param>
+          </data>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="style" ns="">
+          <data type="string">
+            <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+            <param name="maxLength">64</param>
+          </data>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="emotion" ns="">
+          <choice>
+            <value type="string">neutral</value>
+            <value type="string">joy</value>
+            <value type="string">joy.relief</value>
+            <value type="string">joy.relief.gratitude</value>
+            <value type="string">joy.delight</value>
+            <value type="string">joy.delight.elation</value>
+            <value type="string">sadness</value>
+            <value type="string">sadness.longing</value>
+            <value type="string">sadness.grief</value>
+            <value type="string">sadness.grief.despair</value>
+            <value type="string">fear</value>
+            <value type="string">fear.worry</value>
+            <value type="string">fear.worry.dread</value>
+            <value type="string">fear.panic</value>
+            <value type="string">anger</value>
+            <value type="string">anger.irritation</value>
+            <value type="string">anger.rage</value>
+            <value type="string">surprise</value>
+            <value type="string">surprise.wonder</value>
+            <value type="string">surprise.shock</value>
+            <value type="string">affection</value>
+            <value type="string">affection.tenderness</value>
+            <value type="string">affection.trust</value>
+            <value type="string">disgust</value>
+            <value type="string">disgust.contempt</value>
+            <value type="string">disgust.revulsion</value>
+            <value type="string">calm</value>
+            <value type="string">calm.serenity</value>
+            <value type="string">calm.confidence</value>
+          </choice>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="blend" ns="">
+          <choice>
+            <value type="string">neutral</value>
+            <value type="string">joy</value>
+            <value type="string">joy.relief</value>
+            <value type="string">joy.relief.gratitude</value>
+            <value type="string">joy.delight</value>
+            <value type="string">joy.delight.elation</value>
+            <value type="string">sadness</value>
+            <value type="string">sadness.longing</value>
+            <value type="string">sadness.grief</value>
+            <value type="string">sadness.grief.despair</value>
+            <value type="string">fear</value>
+            <value type="string">fear.worry</value>
+            <value type="string">fear.worry.dread</value>
+            <value type="string">fear.panic</value>
+            <value type="string">anger</value>
+            <value type="string">anger.irritation</value>
+            <value type="string">anger.rage</value>
+            <value type="string">surprise</value>
+            <value type="string">surprise.wonder</value>
+            <value type="string">surprise.shock</value>
+            <value type="string">affection</value>
+            <value type="string">affection.tenderness</value>
+            <value type="string">affection.trust</value>
+            <value type="string">disgust</value>
+            <value type="string">disgust.contempt</value>
+            <value type="string">disgust.revulsion</value>
+            <value type="string">calm</value>
+            <value type="string">calm.serenity</value>
+            <value type="string">calm.confidence</value>
+          </choice>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="intensity" ns="">
+          <data type="decimal">
+            <param name="minInclusive">0</param>
+            <param name="maxInclusive">1</param>
+            <param name="pattern">[+-]?[0-9]+(\.[0-9]+)?</param>
+          </data>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="rate" ns="">
+          <data type="decimal">
+            <param name="minInclusive">0.5</param>
+            <param name="maxInclusive">2</param>
+            <param name="pattern">[+-]?[0-9]+(\.[0-9]+)?</param>
+          </data>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="pitch" ns="">
+          <data type="decimal">
+            <param name="minInclusive">-6</param>
+            <param name="maxInclusive">6</param>
+            <param name="pattern">[+-]?[0-9]+(\.[0-9]+)?</param>
+          </data>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="gain" ns="">
+          <data type="decimal">
+            <param name="minInclusive">-12</param>
+            <param name="maxInclusive">6</param>
+            <param name="pattern">[+-]?[0-9]+(\.[0-9]+)?</param>
+          </data>
+        </attribute>
+      </optional>
+      <mixed>
+        <zeroOrMore>
+          <choice>
+            <ref name="em" />
+            <ref name="span" />
+            <ref name="pronounce" />
+            <ref name="verse" />
+            <ref name="pause" />
+          </choice>
+        </zeroOrMore>
+      </mixed>
+    </element>
+  </define>
+  <define name="skip">
+    <element name="skip">
+      <attribute name="id" ns="">
+        <data type="string">
+          <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+          <param name="maxLength">64</param>
+        </data>
+      </attribute>
+      <attribute name="type" ns="">
+        <data type="string">
+          <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+          <param name="maxLength">64</param>
+        </data>
+      </attribute>
+      <attribute name="reason" ns="">
+        <data type="string">
+          <param name="pattern">.*\S.*</param>
+        </data>
+      </attribute>
+      <optional>
+        <attribute name="src" ns="">
+          <data type="string">
+            <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+            <param name="maxLength">64</param>
+          </data>
+        </attribute>
+      </optional>
+      <data type="string">
+        <param name="pattern">.*\S.*</param>
+      </data>
+    </element>
+  </define>
+  <define name="direction">
+    <element name="direction">
+      <attribute name="id" ns="">
+        <data type="string">
+          <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+          <param name="maxLength">64</param>
+        </data>
+      </attribute>
+      <optional>
+        <attribute name="src" ns="">
+          <data type="string">
+            <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+            <param name="maxLength">64</param>
+          </data>
+        </attribute>
+      </optional>
+      <data type="string">
+        <param name="pattern">.*\S.*</param>
+      </data>
+    </element>
+  </define>
+  <define name="pause">
+    <element name="pause">
+      <attribute name="ms" ns="">
+        <data type="integer">
+          <param name="minInclusive">0</param>
+          <param name="maxInclusive">30000</param>
+          <param name="pattern">-?[0-9]{1,15}</param>
+        </data>
+      </attribute>
+      <empty />
+    </element>
+  </define>
+  <define name="em">
+    <element name="em">
+      <optional>
+        <attribute name="level" ns="">
+          <choice>
+            <value type="string">none</value>
+            <value type="string">reduced</value>
+            <value type="string">moderate</value>
+            <value type="string">strong</value>
+          </choice>
+        </attribute>
+      </optional>
+      <mixed>
+        <zeroOrMore>
+          <choice>
+            <ref name="em" />
+            <ref name="span" />
+            <ref name="pronounce" />
+            <ref name="pause" />
+          </choice>
+        </zeroOrMore>
+      </mixed>
+    </element>
+  </define>
+  <define name="span">
+    <element name="span">
+      <attribute name="lang" ns="">
+        <data type="string">
+          <param name="pattern">[a-zA-Z]{2,3}(-[a-zA-Z0-9]{1,8})*</param>
+        </data>
+      </attribute>
+      <mixed>
+        <zeroOrMore>
+          <choice>
+            <ref name="em" />
+            <ref name="span" />
+            <ref name="pronounce" />
+            <ref name="pause" />
+          </choice>
+        </zeroOrMore>
+      </mixed>
+    </element>
+  </define>
+  <define name="pronounce">
+    <element name="pronounce">
+      <optional>
+        <attribute name="as" ns="">
+          <data type="string">
+            <param name="pattern">.*\S.*</param>
+          </data>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="ph" ns="">
+          <data type="string">
+            <param name="pattern">.*\S.*</param>
+          </data>
+        </attribute>
+      </optional>
+      <optional>
+        <attribute name="alphabet" ns="">
+          <choice>
+            <value type="string">ipa</value>
+            <value type="string">x-sampa</value>
+          </choice>
+        </attribute>
+      </optional>
+      <data type="string">
+        <param name="pattern">.*\S.*</param>
+      </data>
+    </element>
+  </define>
+  <define name="verse">
+    <element name="verse">
+      <mixed>
+        <zeroOrMore>
+          <choice>
+            <ref name="em" />
+            <ref name="span" />
+            <ref name="pronounce" />
+            <ref name="pause" />
+          </choice>
+        </zeroOrMore>
+      </mixed>
+    </element>
+  </define>
+  <define name="list">
+    <element name="list">
+      <attribute name="version" ns="">
+        <value type="string">1.0</value>
+      </attribute>
+      <attribute name="title" ns="">
+        <data type="string">
+          <param name="pattern">.*\S.*</param>
+        </data>
+      </attribute>
+      <oneOrMore>
+        <choice>
+          <ref name="item" />
+        </choice>
+      </oneOrMore>
+    </element>
+  </define>
+  <define name="item">
+    <element name="item">
+      <attribute name="id" ns="">
+        <data type="string">
+          <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+          <param name="maxLength">64</param>
+        </data>
+      </attribute>
+      <optional>
+        <attribute name="next" ns="">
+          <data type="string">
+            <param name="pattern">[A-Za-z][A-Za-z0-9_-]*</param>
+            <param name="maxLength">64</param>
+          </data>
+        </attribute>
+      </optional>
+      <choice>
+        <attribute name="href" ns="">
+          <data type="string">
+            <param name="pattern">[^/:?#%\\]+(/[^/:?#%\\]+)*[.]onml</param>
+          </data>
+        </attribute>
+        <ref name="book" />
+        <ref name="list" />
+      </choice>
+    </element>
+  </define>
+</grammar>

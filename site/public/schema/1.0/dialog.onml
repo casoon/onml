@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<book xmlns="urn:opennarration:onml:1" version="1.0" lang="de">
+  <meta>
+    <title>Das letzte Boot</title>
+  </meta>
+  <roles>
+    <role id="narrator" name="Erzähler"/>
+    <role id="mira" name="Mira"/>
+    <role id="jan" name="Jan"/>
+  </roles>
+  <body>
+    <chapter id="c1" title="Rückkehr">
+      <heading id="h1" speak="false">Am Kai</heading>
+      <say id="s1" role="narrator">Nur ein Boot lag noch am Steg.</say>
+      <direction id="d1">Sie senkt die Stimme.</direction>
+      <say id="s2" role="mira" emotion="fear.worry.dread" blend="affection" intensity="0.35">Hörst du das?</say>
+      <pause ms="450"/>
+      <say id="s3" role="jan" emotion="calm">Das ist nur das Wasser.</say>
+    </chapter>
+  </body>
+</book>

@@ -1,0 +1,11 @@
+{
+  "title":"Die Gezeiten","lang":"de",
+  "roles":[{"id":"narrator","name":"Sprecherin"}],
+  "chapters":[{"id":"c1","title":"Ebbe","blocks":[
+    {"kind":"direction","id":"d1","text":"Totale auf den Hafen. Das Bild beschleunigt."},
+    {"kind":"say","id":"s1","role":"narrator","text":"Vor sechs Stunden lag dieses Boot noch im Wasser."},
+    {"kind":"pause","ms":600},
+    {"kind":"direction","id":"d2","text":"Nahaufnahme des Kiels."},
+    {"kind":"say","id":"s2","role":"narrator","emotion":"surprise.wonder","text":"Jetzt liegt sein Kiel im Sand."}
+  ]}]
+}

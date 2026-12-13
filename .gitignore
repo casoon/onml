@@ -1,0 +1,11 @@
+/plan/
+/status.md
+/target/
+.DS_Store
+__pycache__/
+.ruff_cache/
+
+/site/node_modules/
+/site/dist/
+/site/.astro/
+/.serena/

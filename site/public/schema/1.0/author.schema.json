@@ -1,0 +1,333 @@
+{
+  "$defs": {
+    "Cue": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "blend": {
+              "enum": [
+                "neutral",
+                "joy",
+                "joy.relief",
+                "joy.relief.gratitude",
+                "joy.delight",
+                "joy.delight.elation",
+                "sadness",
+                "sadness.longing",
+                "sadness.grief",
+                "sadness.grief.despair",
+                "fear",
+                "fear.worry",
+                "fear.worry.dread",
+                "fear.panic",
+                "anger",
+                "anger.irritation",
+                "anger.rage",
+                "surprise",
+                "surprise.wonder",
+                "surprise.shock",
+                "affection",
+                "affection.tenderness",
+                "affection.trust",
+                "disgust",
+                "disgust.contempt",
+                "disgust.revulsion",
+                "calm",
+                "calm.serenity",
+                "calm.confidence",
+                null
+              ],
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "emotion": {
+              "enum": [
+                "neutral",
+                "joy",
+                "joy.relief",
+                "joy.relief.gratitude",
+                "joy.delight",
+                "joy.delight.elation",
+                "sadness",
+                "sadness.longing",
+                "sadness.grief",
+                "sadness.grief.despair",
+                "fear",
+                "fear.worry",
+                "fear.worry.dread",
+                "fear.panic",
+                "anger",
+                "anger.irritation",
+                "anger.rage",
+                "surprise",
+                "surprise.wonder",
+                "surprise.shock",
+                "affection",
+                "affection.tenderness",
+                "affection.trust",
+                "disgust",
+                "disgust.contempt",
+                "disgust.revulsion",
+                "calm",
+                "calm.serenity",
+                "calm.confidence",
+                null
+              ],
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "gain": {
+              "format": "double",
+              "maximum": 6.0,
+              "minimum": -12.0,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "intensity": {
+              "format": "double",
+              "maximum": 1,
+              "minimum": 0,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "kind": {
+              "const": "say",
+              "type": "string"
+            },
+            "lang": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "pitch": {
+              "format": "double",
+              "maximum": 6.0,
+              "minimum": -6.0,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "rate": {
+              "format": "double",
+              "maximum": 2.0,
+              "minimum": 0.5,
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "role": {
+              "type": "string"
+            },
+            "style": {
+              "enum": [
+                "neutral",
+                "narrative",
+                "atmospheric",
+                "suspenseful",
+                "thoughtful",
+                "solemn",
+                "energetic",
+                "urgent",
+                "ironic",
+                "sarcastic",
+                "whispered",
+                "shouted",
+                null
+              ],
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "role",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "direction",
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "text"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "heading",
+              "type": "string"
+            },
+            "lang": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "speak": {
+              "type": "boolean"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "text",
+            "speak"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "pause",
+              "type": "string"
+            },
+            "ms": {
+              "format": "int64",
+              "maximum": 30000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "ms"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Part": {
+      "additionalProperties": false,
+      "properties": {
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/Cue"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "blocks"
+      ],
+      "type": "object"
+    },
+    "Speaker": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "lang": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "author": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "chapters": {
+      "items": {
+        "$ref": "#/$defs/Part"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "lang": {
+      "type": "string"
+    },
+    "roles": {
+      "items": {
+        "$ref": "#/$defs/Speaker"
+      },
+      "type": "array"
+    },
+    "source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "title": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "lang",
+    "roles",
+    "chapters"
+  ],
+  "title": "Brief",
+  "type": "object"
+}

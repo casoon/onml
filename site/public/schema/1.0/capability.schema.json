@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Capabilities attested by a particular engine adapter for one revision.",
+  "properties": {
+    "blends": {
+      "description": "Explicit ordered pairs, primary first. Empty for single-emotion engines.",
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
+      "type": "array"
+    },
+    "emotions": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "model": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "model",
+    "emotions",
+    "blends"
+  ],
+  "title": "Capabilities",
+  "type": "object"
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Das letzte Boot",
+  "lang": "de",
+  "roles": [{"id":"narrator","name":"Erzähler"},{"id":"mira","name":"Mira"},{"id":"jan","name":"Jan"}],
+  "chapters": [{"id":"c1","title":"Rückkehr","blocks":[
+    {"kind":"heading","id":"h1","text":"Am Kai","speak":false},
+    {"kind":"say","id":"s1","role":"narrator","text":"Nur ein Boot lag noch am Steg."},
+    {"kind":"direction","id":"d1","text":"Sie senkt die Stimme."},
+    {"kind":"say","id":"s2","role":"mira","emotion":"fear.worry.dread","blend":"affection","intensity":0.35,"text":"Hörst du das?"},
+    {"kind":"pause","ms":450},
+    {"kind":"say","id":"s3","role":"jan","emotion":"calm","text":"Das ist nur das Wasser."}
+  ]}]
+}

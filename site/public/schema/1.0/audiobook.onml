@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<book xmlns="urn:opennarration:onml:1" version="1.0" lang="de">
+  <meta>
+    <title>Der Brief</title>
+  </meta>
+  <roles>
+    <role id="narrator" name="Erzählerin"/>
+  </roles>
+  <body>
+    <chapter id="c1" title="September">
+      <say id="s1" role="narrator" style="narrative">Jeden Morgen ging sie zum Briefkasten. Auch sonntags.</say>
+      <say id="s2" role="narrator" emotion="joy.relief" blend="sadness.longing">Heute lag ein Umschlag darin. Sie kannte die Handschrift.</say>
+    </chapter>
+  </body>
+</book>

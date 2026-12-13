@@ -1,0 +1,61 @@
+---
+import {Hero,Button,Section,CodeBlock,Badge,Badges,UseCases} from '@casoon/pages-theme/components';
+import Base from '@casoon/pages-theme/layouts/Base.astro';
+import {url} from '@casoon/pages-theme/url';
+import {readFileSync} from 'node:fs';
+import {useCases} from './use-cases';
+interface Props {lang:'de'|'en'}
+const {lang}=Astro.props;
+const de=lang==='de';
+const t=(en:string,german:string)=>de?german:en;
+const root=url().replace(/de\/$/,'');
+const schema=(file:string)=>root+'schema/1.0/'+file;
+const dialog=readFileSync('public/schema/1.0/dialog.onml','utf8');
+const excerpt=dialog.split('\n').filter(line=>/id="(d1|s2|s3)"|<pause/.test(line)).map(l=>l.trim()).join('\n');
+const alternates=[{lang:'en' as const,href:root},{lang:'de' as const,href:root+'de/'}];
+---
+<Base lang={lang} alternates={alternates}>
+ <Hero lang={lang} eyebrow={'Open Narration Markup Language · '+t('1.0 Draft','Entwurf 1.0')}
+ title={t('One manuscript for EPUB and audio','Ein Manuskript für EPUB und Hörbuch')}
+ lead={t('ONML is an open XML source format. Edit the text, roles and directions once, then derive the reading and recording editions from the same manuscript.','ONML ist ein offenes XML-Quellformat. Du pflegst Text, Rollen und Regie an einer Stelle. Aus demselben Manuskript entstehen die Lesefassung und die Vorlage für die Aufnahme.')}>
+ <div class="actions"><Button href={url('docs/guides/authoring/')}>{t('Create with AI','Mit KI erstellen')}</Button><Button href={url('docs/') } variant="quiet">{t('Documentation','Doku')}</Button></div>
+ <Badges><Badge>Apache-2.0</Badge><Badge>Rust CLI</Badge><Badge>RELAX NG</Badge><Badge>XSD</Badge></Badges>
+ <div slot="output" class="page" lang="de">
+ <a class="mark" lang={lang} href={root+'mark.svg'}>
+   <img src={root+'mark.svg'} width="112" height="48" alt={t('Open ONML icon as SVG','ONML-Icon als SVG öffnen')}/>
+ </a>
+ <small>DAS LETZTE BOOT &nbsp; / &nbsp; 01</small>
+ <p><i>Sie senkt die Stimme.</i></p>
+ <b>Mira</b><p>Hörst du das?</p>
+ <b>Jan</b><p>Das ist nur das Wasser.</p>
+ </div>
+ <a slot="caption" href={schema('dialog.onml')}>{t('Read the German sample in ONML','Beispiel als ONML öffnen')} →</a>
+ </Hero>
+ <Section eyebrow="01 · XML" title={t('What the reader sees and the narrator says','Was man liest und was man hört')}
+ lead={t('Mira lowers her voice. The stage direction stays on the page. A recording carries her question, a 450 millisecond pause and Jan’s answer.','Mira senkt die Stimme. Die Regieanweisung bleibt auf der Seite. In der Aufnahme folgen auf ihre Frage 450 Millisekunden Stille und Jans Antwort.')}
+ links={[{label:t('Reading view for EPUB (XHTML)','Lesefassung für EPUB (XHTML)'),href:schema('dialog.xhtml')},{label:t('Speech (SSML)','Sprechfassung (SSML)'),href:schema('dialog.ssml')}]}>
+ <CodeBlock code={excerpt} title="dialog.onml" lang="xml" wrap/>
+ </Section>
+ <Section eyebrow="02 · JSON → ONML" title={t('From a brief to a checked manuscript','Vom Auftrag zum geprüften Manuskript')}
+ lead={t('An AI assistant fills in the roles and lines. The CLI escapes text, builds XML and checks the result before writing it.','Eine KI trägt Rollen und Text in eine Vorlage ein. Die CLI maskiert Sonderzeichen, erzeugt XML und prüft das Ergebnis vor der Ausgabe.')}
+ links={[{label:'JSON Schema',href:schema('author.schema.json')},{label:t('Example brief','Beispielvorlage'),href:schema('dialog.json')}]}>
+ <CodeBlock code={'onml create dialog.json > dialog.onml\nonml validate --json dialog.onml'} lang="bash" wrap/>
+ </Section>
+ <Section eyebrow="03 · Rust" title={t('When a voice has a smaller range','Wenn eine Stimme weniger ausdrücken kann')}
+ lead={t('The example adapter can express fear but cannot mix it with affection. The plan reports both changes. Strict mode rejects the loss before recording.','Das Beispielmodell kennt Angst, kann sie aber nicht mit Zuneigung mischen. Der Plan weist beide Änderungen aus. Der strenge Modus stoppt vor der Aufnahme.')}
+ links={[{label:t('Emotion rules','Emotionsregeln'),href:url('docs/reference/emotions/')}]}>
+ <CodeBlock code={'fear.worry.dread + affection → fear\nonml plan --strict model.json dialog.onml'} wrap/>
+ </Section>
+ <UseCases title={t('Ways to use ONML','Anwendungsfälle')} items={useCases.map(c=>({title:c.title,body:c.body,href:url('use-cases/#'+c.slug)}))} link={{href:url('use-cases/'),label:t('All examples','Alle Beispiele')}}/>
+ <Section title={t('ONML 1.0 schemas','Schemata für ONML 1.0')} lead={t('Use either grammar in the editor. The Rust validator also checks emotion combinations and style inheritance.','Beide Grammatiken eignen sich für den Editor. Der Rust-Validator prüft zusätzlich Gefühlsmischungen und die Vererbung von Stilen.')} links={['onml.rng','onml.xsd','onml.json'].map(file=>({label:file,href:schema(file)}))}/>
+</Base>
+<style>
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.page{padding:clamp(1.3rem,4vw,3rem);position:relative;font:1.55rem/1.35 Georgia,serif}
+.mark{position:absolute;right:7%;top:9%;width:clamp(72px,22%,112px)}
+.mark img{display:block;width:100%;height:auto}
+.mark:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.page small,.page b{font:600 .75rem/1.5 system-ui;letter-spacing:.13em}
+.page p{margin:0 0 .7rem}.page p:last-child{margin:0}
+.page i{display:block;margin:2.2rem 0 1rem;font-size:1.18rem}
+</style>

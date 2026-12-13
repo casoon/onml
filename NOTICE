@@ -1,0 +1,7 @@
+Open Narration Markup Language
+Copyright 2026 Jörn Seidel (CASOON)
+
+Includes the ONML parser, writer, validation and tests from nifelheim-core,
+crates/nifelheim-onml, commit 04bc8ef175ecaf8f7b8d05c53c7a7477769ddd8d,
+licensed under the Apache License, Version 2.0. Adapted for standalone use,
+including emotion validation, tooling, examples and reading output.

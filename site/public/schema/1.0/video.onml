@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<book xmlns="urn:opennarration:onml:1" version="1.0" lang="de">
+  <meta>
+    <title>Die Gezeiten</title>
+  </meta>
+  <roles>
+    <role id="narrator" name="Sprecherin"/>
+  </roles>
+  <body>
+    <chapter id="c1" title="Ebbe">
+      <direction id="d1">Totale auf den Hafen. Das Bild beschleunigt.</direction>
+      <say id="s1" role="narrator">Vor sechs Stunden lag dieses Boot noch im Wasser.</say>
+      <pause ms="600"/>
+      <direction id="d2">Nahaufnahme des Kiels.</direction>
+      <say id="s2" role="narrator" emotion="surprise.wonder">Jetzt liegt sein Kiel im Sand.</say>
+    </chapter>
+  </body>
+</book>
