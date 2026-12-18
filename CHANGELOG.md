@@ -12,3 +12,8 @@
 - **Authoring:** Structured JSON input for generating validated books, dialogues and video narration.
 - **Direction:** Hierarchical emotions, rules for combinations and an explicit fallback plan for limited models.
 - **Publishing:** XHTML and SSML views, versioned XSD and RELAX NG grammars, and machine-readable reference files.
+
+### Changed
+
+- **Pages:** the project site uses the current shared theme (0.30.2).
+
