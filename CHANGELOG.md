@@ -15,5 +15,5 @@
 
 ### Changed
 
-- **Pages:** the project site uses the current shared theme (0.30.2).
+- **Pages:** the project site uses the current shared theme (0.30.4).
 
